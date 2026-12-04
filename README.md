@@ -67,6 +67,10 @@ reports/
 - Add retrieval ablations, calibrated abstention, adversarial missing-information tests, and paired statistical evaluation.
 - Conduct a privacy, accessibility, and domain-expert review before any real-world deployment.
 
+## Status
+
+Version 0.1.0, research prototype. 4 tests pass. Scenarios are synthetic; results are a smoke benchmark, not evidence about real services.
+
 ## License
 
 MIT. See `LICENSE`.
