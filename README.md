@@ -1,4 +1,4 @@
-# CivicBridge: Public-Service Navigation AgentBench
+# Multilingual service request routing, with the CivicBridge navigation prototype
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25135040.svg)](https://doi.org/10.5281/zenodo.25135040)
 
@@ -28,7 +28,7 @@ Can a structured multi-agent workflow produce more complete, evidence-grounded p
 
 ## Quick start (macOS / VS Code)
 
-Clone the repository, open the `public-service-navigation-agentbench` folder in VS Code, then run:
+Clone the repository, open the `multilingual-service-request-routing` folder in VS Code, then run:
 
 ```bash
 python3 --version
