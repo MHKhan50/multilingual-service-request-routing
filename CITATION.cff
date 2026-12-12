@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Public-service request routing across languages: English-trained versus in-language routers on MASSIVE"
+abstract: "On MASSIVE (60 intents), a multilingual-encoder router trained on English routes 85% of English requests correctly but only 66% of Urdu and 55% of Arabic requests; training in the language closes most of the gap, and with in-language data a character TF-IDF classifier beats the encoder in every non-English language tested (Urdu 82%, Arabic 79%). Includes the CivicBridge public-service navigation benchmark prototype."
+version: 0.1.0
+date-released: 2026-12-12
+type: software
+license: MIT
+repository-code: "https://github.com/MHKhan50/public-service-navigation-agentbench"
+authors:
+  - family-names: Hussain
+    given-names: Muzammal
+    affiliation: "Independent researcher, Glasgow, United Kingdom"
+    orcid: "https://orcid.org/0009-0001-2570-5686"
+keywords:
+  - intent classification
+  - multilingual
+  - Urdu
+  - Arabic
+  - public services

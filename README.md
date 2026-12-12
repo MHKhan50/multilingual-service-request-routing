@@ -67,9 +67,40 @@ reports/
 - Add retrieval ablations, calibrated abstention, adversarial missing-information tests, and paired statistical evaluation.
 - Conduct a privacy, accessibility, and domain-expert review before any real-world deployment.
 
+## Real-data study: does a router trained on English requests work for Urdu, Arabic and Hindi speakers?
+
+`massive_study/massive_study.py` uses MASSIVE (FitzGerald et al., 2022; CC BY 4.0; the MTEB copy
+`mteb/amazon_massive_intent`): spoken requests to an assistant in 60 intents, with the same utterances localised
+into each language (2,974 test requests per language). Routers: a multilingual sentence encoder
+(paraphrase-multilingual-MiniLM-L12-v2, on CPU) with logistic regression, trained on English only or on the
+language itself, and a character n-gram TF-IDF classifier trained on the language itself.
+
+| Language | Encoder, trained on English | Encoder, trained in the language | TF-IDF, trained in the language |
+|---|---|---|---|
+| English | 85.3% | 85.3% | 83.9% |
+| Urdu | 65.7% | 78.1% | 81.8% |
+| Arabic | 54.8% | 70.6% | 78.8% |
+| Hindi | 72.5% | 80.5% | 82.3% |
+| French | 75.4% | 81.6% | 83.0% |
+| German | 62.6% | 76.7% | 82.9% |
+
+![MASSIVE routing](massive_study/results/massive_routing.png)
+
+Findings:
+
+1. **Shipping an English-trained router costs non-English speakers a lot.** Accuracy falls from 85% in English to
+   66% in Urdu and 55% in Arabic: about one Arabic request in two goes to the wrong service.
+2. **Training in the language closes most of the gap**: +12 points for Urdu, +16 for Arabic, +8 for Hindi.
+3. **With in-language data, a plain TF-IDF classifier beats the multilingual encoder** in every non-English language
+   (Urdu 82% against 78%, Arabic 79% against 71%). For a public service, collecting a few thousand real
+   requests in each language matters more than the choice of model.
+
+Limits: one small encoder; assistant requests rather than public-service requests; MASSIVE utterances are
+translations of the same English set. Kaggle CPU notebook: `notebooks/massive_routing_cpu.ipynb`.
+
 ## Status
 
-Version 0.1.0, research prototype. 4 tests pass. Scenarios are synthetic; results are a smoke benchmark, not evidence about real services.
+Version 0.1.0: research prototype plus a real-data study on MASSIVE. 5 tests pass. In the prototype, scenarios are synthetic; its results are a smoke benchmark, not evidence about real services.
 
 ## License
 
