@@ -1,5 +1,7 @@
 # CivicBridge: Public-Service Navigation AgentBench
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25135040.svg)](https://doi.org/10.5281/zenodo.25135040)
+
 Version `0.1.0`
 
 A lightweight, reproducible **Agentic AI benchmark** for public-service navigation. CivicBridge decomposes a synthetic citizen request into intake, evidence retrieval, eligibility analysis, and safety/audit stages.

@@ -6,7 +6,7 @@ version: 0.1.0
 date-released: 2026-12-12
 type: software
 license: MIT
-repository-code: "https://github.com/MHKhan50/public-service-navigation-agentbench"
+repository-code: "https://github.com/MHKhan50/multilingual-service-request-routing"
 authors:
   - family-names: Hussain
     given-names: Muzammal
