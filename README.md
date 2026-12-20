@@ -107,3 +107,9 @@ Version 0.1.0: research prototype plus a real-data study on MASSIVE. 5 tests pas
 ## License
 
 MIT. See `LICENSE`.
+
+## Authors
+
+**Muzammal Hussain**
+
+Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
