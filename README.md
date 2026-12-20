@@ -1,5 +1,7 @@
 # Multilingual service request routing, with the CivicBridge navigation prototype
 
+[![CI](https://github.com/MHKhan50/multilingual-service-request-routing/actions/workflows/ci.yml/badge.svg)](https://github.com/MHKhan50/multilingual-service-request-routing/actions/workflows/ci.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25135040.svg)](https://doi.org/10.5281/zenodo.25135040)
 
 Version `0.1.0`
@@ -107,6 +109,18 @@ Version 0.1.0: research prototype plus a real-data study on MASSIVE. 5 tests pas
 ## License
 
 MIT. See `LICENSE`.
+
+## Development
+
+```bash
+make install   # dependencies
+make test      # unit tests
+make lint      # ruff lint and format check
+make run       # civicbridge --help
+make docker    # build the image and run the CLI
+```
+
+Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 
 ## Authors
 

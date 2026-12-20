@@ -1,20 +1,23 @@
 from .orchestrator import CivicBridgeOrchestrator
 from .scenarios import SCENARIOS
 
+
 def run_benchmark():
     agent = CivicBridgeOrchestrator()
     rows = []
     for case in SCENARIOS:
         result = agent.run(case["request"], case["facts"])
-        rows.append({
-            "case_id": case["case_id"],
-            "expected_topic": case["expected_topic"],
-            "predicted_topic": result["topic"],
-            "topic_correct": result["topic"] == case["expected_topic"],
-            "evidence_retrieved": bool(result["evidence"]),
-            "audit_passed": result["audit"]["passed"],
-            "missing_fact_count": len(result["assessment"]["missing_facts"]),
-        })
+        rows.append(
+            {
+                "case_id": case["case_id"],
+                "expected_topic": case["expected_topic"],
+                "predicted_topic": result["topic"],
+                "topic_correct": result["topic"] == case["expected_topic"],
+                "evidence_retrieved": bool(result["evidence"]),
+                "audit_passed": result["audit"]["passed"],
+                "missing_fact_count": len(result["assessment"]["missing_facts"]),
+            }
+        )
     n = len(rows)
     return {
         "benchmark": "CivicBridge-AgentBench",

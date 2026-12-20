@@ -24,8 +24,10 @@ def _split(n, seed, words):
 
 def test_run(tmp_path):
     en = {"alarm": "set alarm", "weather": "weather today"}
-    data = {"en": {"train": _split(200, 0, en), "test": _split(80, 1, en)},
-            "xx": {"train": _split(200, 2, en), "test": _split(80, 3, en)}}
+    data = {
+        "en": {"train": _split(200, 0, en), "test": _split(80, 1, en)},
+        "xx": {"train": _split(200, 2, en), "test": _split(80, 3, en)},
+    }
     res = ms.run(data, _embed, str(tmp_path))
     assert res["languages"]["xx"]["english_trained"]["accuracy"] > 0.95
     ms.figure(res, str(tmp_path / "f.png"))

@@ -1,4 +1,5 @@
-from .agents import IntakeAgent, EvidenceAgent, EligibilityAgent, SafetyAuditAgent
+from .agents import EligibilityAgent, EvidenceAgent, IntakeAgent, SafetyAuditAgent
+
 
 class CivicBridgeOrchestrator:
     def __init__(self):

@@ -1,5 +1,6 @@
 from civicbridge_agentbench.benchmark import run_benchmark
 
+
 def test_benchmark_is_deterministic_and_complete():
     first = run_benchmark()
     second = run_benchmark()

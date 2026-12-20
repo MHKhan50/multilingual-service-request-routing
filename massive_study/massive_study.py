@@ -10,6 +10,7 @@ on top. Settings, scored on each language's test split:
   tfidf in-language character n-gram TF-IDF + logistic regression on that language (no shared encoder)
 Accuracy with 95% bootstrap intervals, and the gap between English-trained and in-language routing.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -26,6 +27,7 @@ SEED = 0
 
 def load(lang: str) -> dict:
     from datasets import load_dataset
+
     d = load_dataset("mteb/amazon_massive_intent", lang)
     out = {}
     for k in d:
@@ -37,15 +39,19 @@ def load(lang: str) -> dict:
 
 
 def boot(y, p, n=2000):
-    rng = np.random.default_rng(SEED); idx = np.arange(len(y)); v = []
+    rng = np.random.default_rng(SEED)
+    idx = np.arange(len(y))
+    v = []
     for _ in range(n):
-        s = rng.choice(idx, len(idx)); v.append((y[s] == p[s]).mean())
+        s = rng.choice(idx, len(idx))
+        v.append((y[s] == p[s]).mean())
     return [float(np.quantile(v, 0.025)), float(np.quantile(v, 0.975))]
 
 
 def run(data: dict, embed, out: str) -> dict:
     from sklearn.feature_extraction.text import TfidfVectorizer
     from sklearn.linear_model import LogisticRegression
+
     os.makedirs(out, exist_ok=True)
     E = {g: {k: embed(list(v.text)) for k, v in s.items() if k in ("train", "test")} for g, s in data.items()}
     en = LogisticRegression(max_iter=3000, C=10.0).fit(E["en"]["train"], data["en"]["train"].label)
@@ -71,34 +77,56 @@ def run(data: dict, embed, out: str) -> dict:
 
 def figure(res: dict, path: str):
     import matplotlib
+
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    L = list(res["languages"]); x = np.arange(len(L)); w = 0.26
+
+    L = list(res["languages"])
+    x = np.arange(len(L))
+    w = 0.26
     fig, ax = plt.subplots(figsize=(9, 4.3))
-    for i, (k, c, lab) in enumerate((("english_trained", "#1f5fbf", "Trained on English only"),
-                                     ("in_language", "#f2c12e", "Trained in the same language"),
-                                     ("tfidf_in_language", "#7cc47c", "Word-piece TF-IDF, same language"))):
-        v = np.array([res["languages"][g][k]["accuracy"] for g in L]); ci = np.array([res["languages"][g][k]["ci"] for g in L])
-        ax.bar(x + (i - 1) * w, v, w, color=c, label=lab, edgecolor="white", yerr=[v - ci[:, 0], ci[:, 1] - v], capsize=2)
-    ax.set_xticks(x); ax.set_xticklabels(L); ax.set_ylim(0, 1); ax.set_ylabel("Requests routed to the right intent")
+    for i, (k, c, lab) in enumerate(
+        (
+            ("english_trained", "#1f5fbf", "Trained on English only"),
+            ("in_language", "#f2c12e", "Trained in the same language"),
+            ("tfidf_in_language", "#7cc47c", "Word-piece TF-IDF, same language"),
+        )
+    ):
+        v = np.array([res["languages"][g][k]["accuracy"] for g in L])
+        ci = np.array([res["languages"][g][k]["ci"] for g in L])
+        ax.bar(
+            x + (i - 1) * w, v, w, color=c, label=lab, edgecolor="white", yerr=[v - ci[:, 0], ci[:, 1] - v], capsize=2
+        )
+    ax.set_xticks(x)
+    ax.set_xticklabels(L)
+    ax.set_ylim(0, 1)
+    ax.set_ylabel("Requests routed to the right intent")
     ax.set_title("MASSIVE, 60 intents: routing requests in six languages")
-    ax.spines[["top", "right"]].set_visible(False); ax.grid(axis="y", alpha=0.3); ax.legend(frameon=False, fontsize=8)
-    fig.tight_layout(); fig.savefig(path, dpi=160)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis="y", alpha=0.3)
+    ax.legend(frameon=False, fontsize=8)
+    fig.tight_layout()
+    fig.savefig(path, dpi=160)
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--out", default="massive_study/results")
-    ap.add_argument("--langs", nargs="+", default=list(LANGS)); a = ap.parse_args()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="massive_study/results")
+    ap.add_argument("--langs", nargs="+", default=list(LANGS))
+    a = ap.parse_args()
     from sentence_transformers import SentenceTransformer
+
     enc = SentenceTransformer(ENCODER, device="cpu")
     embed = lambda t: enc.encode(t, batch_size=128, show_progress_bar=False, normalize_embeddings=True)  # noqa: E731
     data = {}
     for g in a.langs:
         try:
-            data[g] = load(g); print(g, {k: len(v) for k, v in data[g].items()}, flush=True)
+            data[g] = load(g)
+            print(g, {k: len(v) for k, v in data[g].items()}, flush=True)
         except Exception as e:  # noqa: BLE001
             print("skip", g, e, flush=True)
-    res = run(data, embed, a.out); figure(res, os.path.join(a.out, "massive_routing.png"))
+    res = run(data, embed, a.out)
+    figure(res, os.path.join(a.out, "massive_routing.png"))
 
 
 if __name__ == "__main__":

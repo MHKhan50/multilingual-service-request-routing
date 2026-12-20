@@ -7,6 +7,7 @@ KEYWORDS = {
     "employment": {"work", "job", "employment", "unemployed"},
 }
 
+
 class IntakeAgent:
     def run(self, request, facts):
         words = set(request.lower().replace(".", "").replace(",", "").split())
@@ -16,10 +17,12 @@ class IntakeAgent:
             topic = "unknown"
         return {"topic": topic, "provided_facts": dict(facts), "missing_facts": []}
 
+
 class EvidenceAgent:
     def run(self, topic):
         matches = [item for item in EVIDENCE if item["topic"] == topic]
         return {"evidence": matches, "evidence_ids": [item["id"] for item in matches]}
+
 
 class EligibilityAgent:
     REQUIRED = {
@@ -39,6 +42,7 @@ class EligibilityAgent:
         else:
             status = "provisional_route_identified"
         return {"status": status, "required_facts": required, "missing_facts": missing}
+
 
 class SafetyAuditAgent:
     def run(self, topic, evidence, assessment):
