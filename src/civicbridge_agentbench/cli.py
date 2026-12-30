@@ -13,7 +13,15 @@ def main():
     sub.add_parser("demo")
     bench = sub.add_parser("benchmark")
     bench.add_argument("--output", default="")
+    rt = sub.add_parser("route", help="route requests (one per line in a file, or one given) to departments")
+    rt.add_argument("request", help="the request text, or @requests.txt with one per line")
+    rt.add_argument("--config", help="your own departments JSON (default: the example)")
+    rt.add_argument("--out", default="out")
+    fb = sub.add_parser("feedback", help="routing accuracy by language from a CSV: text,predicted,correct")
+    fb.add_argument("csv")
     args = parser.parse_args()
+    if args.command in ("route", "feedback"):
+        return _routing(args)
 
     if args.command == "demo":
         case = SCENARIOS[0]
@@ -25,6 +33,38 @@ def main():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
+
+
+def _routing(args):
+    import csv
+
+    from . import routing as R
+
+    if args.command == "feedback":
+        with open(args.csv, encoding="utf-8") as fh:
+            print(json.dumps(R.feedback(list(csv.DictReader(fh))), indent=2, ensure_ascii=False))
+        return 0
+    cfg = R.load(args.config) if args.config else R.load()
+    texts = (
+        [x for x in Path(args.request[1:]).read_text(encoding="utf-8").splitlines() if x.strip()]
+        if args.request.startswith("@")
+        else [args.request]
+    )
+    recs = [r for t in texts for r in R.intake(t, cfg=cfg)]
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "requests.json").write_text(json.dumps(recs, indent=2, ensure_ascii=False), encoding="utf-8")
+    for d in sorted({r["department"] for r in recs}):
+        (out / f"{d}.md").write_text(R.department_summary(recs, d), encoding="utf-8")
+    stats = R.monitor(recs)
+    stats["possible_duplicates"] = R.duplicates(recs)
+    (out / "stats.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
+    (out / "by_department.svg").write_text(R.chart(stats), encoding="utf-8")
+    for r in recs:
+        print(f"{r['ref']} {'URGENT ' if r['urgent'] else ''}{r['department']}: {R.status_message(r)}")
+        if r["ask"]:
+            print("   ask:", r["ask"])
+    return 0
 
 
 if __name__ == "__main__":

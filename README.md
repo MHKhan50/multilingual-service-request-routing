@@ -125,6 +125,27 @@ reports/
 
 MIT. See `LICENSE`.
 
+## Routing real requests to departments
+
+`civicbridge route` sends each request to a department using an editable keyword file; the benchmark and the MASSIVE
+study are unchanged.
+
+```bash
+civicbridge route "Gali mein gutar ubal raha hai aur pani ki pipe phat gayi hai"
+civicbridge route @requests.txt --config my_council.json --out out
+civicbridge feedback corrections.csv          # text,predicted,correct: accuracy overall and by language
+```
+
+| Part | What it does |
+|---|---|
+| Departments | keywords in English, Roman Urdu and Urdu in `config/departments.json` (water, sewerage, waste, roads, street lighting, electricity, gas, housing repairs, noise, council tax, parking), with your own response times |
+| Urgent first | gas smells, live wires, sewage overflows, flooding, fire and danger words make a request urgent and due within a day |
+| Several problems | a message about two problems becomes two requests, one per department |
+| Unsure | no match or a near tie brings a clarifying question in the person's language |
+| Location | UK postcodes, "near the school", "school ke paas" |
+| Records | a reference, expected date, masked phone and email, a summary per department, status message drafts in English, Roman Urdu and Urdu |
+| Monitoring | load per department, overdue requests, requests by area, likely duplicates (same place and department within 72 hours), a chart, and accuracy by language from corrections |
+
 ## Authors
 
 **Muzammal Hussain**

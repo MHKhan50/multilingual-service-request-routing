@@ -1,0 +1,161 @@
+{
+ "_note": "Example departments and keywords; edit for your council or city. Response times are placeholders to set from your own service standards.",
+ "departments": {
+  "water": {
+   "words": [
+    "water",
+    "leak",
+    "burst",
+    "no supply",
+    "pani",
+    "paani",
+    "pipe",
+    "پانی",
+    "پائپ"
+   ],
+   "days": 2
+  },
+  "sewerage": {
+   "words": [
+    "sewer",
+    "sewage",
+    "drain",
+    "blocked drain",
+    "manhole",
+    "gutter",
+    "naali",
+    "gutar",
+    "nala",
+    "سیوریج",
+    "گٹر",
+    "نالی"
+   ],
+   "days": 2
+  },
+  "waste": {
+   "words": [
+    "bin",
+    "rubbish",
+    "garbage",
+    "waste",
+    "litter",
+    "fly-tipping",
+    "kachra",
+    "kooda",
+    "کچرا",
+    "کوڑا"
+   ],
+   "days": 5
+  },
+  "roads": {
+   "words": [
+    "pothole",
+    "road",
+    "pavement",
+    "sarak",
+    "sadak",
+    "gaddha",
+    "tooti sarak",
+    "سڑک",
+    "گڑھا"
+   ],
+   "days": 10
+  },
+  "street_lighting": {
+   "words": [
+    "street light",
+    "streetlight",
+    "lamp",
+    "light out",
+    "bijli ka khamba",
+    "batti",
+    "روشنی",
+    "کھمبا"
+   ],
+   "days": 7
+  },
+  "electricity": {
+   "words": [
+    "power cut",
+    "no electricity",
+    "bijli",
+    "load shedding",
+    "transformer",
+    "wire",
+    "بجلی"
+   ],
+   "days": 1
+  },
+  "gas": {
+   "words": [
+    "gas",
+    "sui gas",
+    "گیس"
+   ],
+   "days": 1
+  },
+  "housing_repairs": {
+   "words": [
+    "damp",
+    "mould",
+    "mold",
+    "boiler",
+    "heating",
+    "repair",
+    "seelan",
+    "سیلن"
+   ],
+   "days": 14
+  },
+  "noise": {
+   "words": [
+    "noise",
+    "loud music",
+    "shor",
+    "شور"
+   ],
+   "days": 7
+  },
+  "council_tax": {
+   "words": [
+    "council tax",
+    "bill",
+    "payment",
+    "arrears"
+   ],
+   "days": 10
+  },
+  "parking": {
+   "words": [
+    "parking",
+    "parked",
+    "abandoned car",
+    "gaari khari"
+   ],
+   "days": 7
+  }
+ },
+ "urgent": [
+  "gas leak",
+  "smell of gas",
+  "gas ki boo",
+  "live wire",
+  "exposed wire",
+  "sparking",
+  "sewage overflow",
+  "flooding",
+  "flood",
+  "sailaab",
+  "no water for",
+  "collapsed",
+  "fire",
+  "aag",
+  "danger",
+  "khatra",
+  "خطرہ",
+  "آگ",
+  "overflowing",
+  "ubal",
+  "ubal raha"
+ ]
+}

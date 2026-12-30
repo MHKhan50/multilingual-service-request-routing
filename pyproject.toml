@@ -16,6 +16,9 @@ dev = ["pytest>=7.4,<9"]
 [project.scripts]
 civicbridge = "civicbridge_agentbench.cli:main"
 
+[tool.setuptools.package-data]
+civicbridge_agentbench = ["config/*.json"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
