@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `fairness`: reports and handling times by area deprivation decile.
 - `route --json`: routed requests as one JSON line, used by ULAK's WhatsApp link.
 - `route serve`: a citizen form with photo and location, and a call-centre desk (urgent first, search, duplicates).
 

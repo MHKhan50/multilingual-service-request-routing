@@ -20,9 +20,24 @@ def main():
     rt.add_argument("--config", help="your own departments JSON (default: the example)")
     rt.add_argument("--out", default="out")
     rt.add_argument("--json", action="store_true", help="print the routed requests as one JSON line (for ULAK)")
+    fr = sub.add_parser("fairness", help="are reports from deprived areas handled as well? (requests CSV + areas CSV)")
+    fr.add_argument("requests")
+    fr.add_argument("--areas", required=True, help="CSV: area, decile (1 = most deprived), population")
+    fr.add_argument("--promise-days", type=int, default=7)
+    fr.add_argument("--out", default="out")
     fb = sub.add_parser("feedback", help="routing accuracy by language from a CSV: text,predicted,correct")
     fb.add_argument("csv")
     args = parser.parse_args()
+    if args.command == "fairness":
+        from . import fairness as FA
+
+        rows = FA.table(Path(args.requests), Path(args.areas), args.promise_days)
+        out = Path(args.out)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "fairness.md").write_text(FA.markdown(rows), encoding="utf-8")
+        (out / "fairness.svg").write_text(FA.chart(rows), encoding="utf-8")
+        print("\n".join(FA.gaps(rows)) or "no gap of 25% or more", f"\nwritten to {out}/fairness.md")
+        return 0
     if args.command in ("route", "feedback"):
         return _routing(args)
 

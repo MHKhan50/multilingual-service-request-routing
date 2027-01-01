@@ -165,3 +165,14 @@ Requests are kept in `out/requests.jsonl` and photos in `out/photos/`.
 **Muzammal Hussain**
 
 Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
+
+## Are deprived areas left behind?
+
+`civicbridge fairness requests.csv --areas areas.csv` compares reports by area deprivation decile (1 = most
+deprived, as in SIMD or the English IMD): reports per 1,000 people, share still open, median days to close and
+share closed late, with a chart. Gaps of 25% or more are listed for a person to look at; low reporting can mean
+less need or people who do not report. `examples/fairness/` holds a synthetic example with a built-in gap.
+
+## JSON for other programs
+
+`civicbridge route "text" --json` prints the routed requests as one JSON line; ULAK and CivicBridge's `ask` use it.
