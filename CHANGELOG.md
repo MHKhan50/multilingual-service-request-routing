@@ -1,0 +1,12 @@
+# Changelog
+
+All notable changes to this project, newest first.
+
+## 2026-12-31
+
+- CI: test dependencies, lint and README example formatting for the current ruff
+
+## 2026-12-30
+
+- Request routing: editable department keywords in English, Roman Urdu and Urdu, urgent first, multi-problem split, clarifying questions, location, references and expected dates, masking, department summaries, status drafts, duplicates, monitoring, accuracy by language
+- Licence: name the copyright holder
