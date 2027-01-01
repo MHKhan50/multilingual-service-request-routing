@@ -19,6 +19,7 @@ def main():
     rt.add_argument("--lan", action="store_true", help="serve: also reachable from phones on the same Wi-Fi")
     rt.add_argument("--config", help="your own departments JSON (default: the example)")
     rt.add_argument("--out", default="out")
+    rt.add_argument("--json", action="store_true", help="print the routed requests as one JSON line (for ULAK)")
     fb = sub.add_parser("feedback", help="routing accuracy by language from a CSV: text,predicted,correct")
     fb.add_argument("csv")
     args = parser.parse_args()
@@ -67,6 +68,9 @@ def _routing(args):
     stats["possible_duplicates"] = R.duplicates(recs)
     (out / "stats.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
     (out / "by_department.svg").write_text(R.chart(stats), encoding="utf-8")
+    if args.json:
+        print(json.dumps(recs, ensure_ascii=False, default=str))
+        return 0
     for r in recs:
         print(f"{r['ref']} {'URGENT ' if r['urgent'] else ''}{r['department']}: {R.status_message(r)}")
         if r["ask"]:
