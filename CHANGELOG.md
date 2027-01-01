@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- MCP server (`civicbridge-mcp`): the agent's commands as tools for other agents and MCP clients.
 - `fairness`: reports and handling times by area deprivation decile.
 - `route --json`: routed requests as one JSON line, used by ULAK's WhatsApp link.
 - `route serve`: a citizen form with photo and location, and a call-centre desk (urgent first, search, duplicates).
