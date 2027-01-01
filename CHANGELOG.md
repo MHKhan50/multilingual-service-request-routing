@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `route serve`: a citizen form with photo and location, and a call-centre desk (urgent first, search, duplicates).
+
 All notable changes to this project, newest first.
 
 ## 2026-12-31

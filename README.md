@@ -146,6 +146,20 @@ civicbridge feedback corrections.csv          # text,predicted,correct: accuracy
 | Records | a reference, expected date, masked phone and email, a summary per department, status message drafts in English, Roman Urdu and Urdu |
 | Monitoring | load per department, overdue requests, requests by area, likely duplicates (same place and department within 72 hours), a chart, and accuracy by language from corrections |
 
+## Citizen form and call-centre desk
+
+```bash
+python -m civicbridge_agentbench.cli route serve          # http://127.0.0.1:8795 (add --lan for phones on Wi-Fi)
+```
+
+- **Citizen form:** write the problem in English, Roman Urdu or Urdu, add a photo (a pothole, rubbish, a leak) and,
+  if you like, your location. The page shows the reference number, the department and the expected date. Phone
+  numbers, emails and CNIC numbers are masked before anything is stored.
+- **Desk:** `/desk?key=…`, with the key printed in the terminal. It shows today's requests for call-centre staff,
+  urgent first and by department, with search, photos and possible duplicates.
+
+Requests are kept in `out/requests.jsonl` and photos in `out/photos/`.
+
 ## Authors
 
 **Muzammal Hussain**

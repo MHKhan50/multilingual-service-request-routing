@@ -14,7 +14,9 @@ def main():
     bench = sub.add_parser("benchmark")
     bench.add_argument("--output", default="")
     rt = sub.add_parser("route", help="route requests (one per line in a file, or one given) to departments")
-    rt.add_argument("request", help="the request text, or @requests.txt with one per line")
+    rt.add_argument("request", help="the request text, @requests.txt with one per line, or serve")
+    rt.add_argument("--port", type=int, default=8795)
+    rt.add_argument("--lan", action="store_true", help="serve: also reachable from phones on the same Wi-Fi")
     rt.add_argument("--config", help="your own departments JSON (default: the example)")
     rt.add_argument("--out", default="out")
     fb = sub.add_parser("feedback", help="routing accuracy by language from a CSV: text,predicted,correct")
@@ -45,6 +47,11 @@ def _routing(args):
             print(json.dumps(R.feedback(list(csv.DictReader(fh))), indent=2, ensure_ascii=False))
         return 0
     cfg = R.load(args.config) if args.config else R.load()
+    if args.request == "serve":
+        from . import web
+
+        web.serve(Path(args.out), args.port, args.lan, cfg)
+        return 0
     texts = (
         [x for x in Path(args.request[1:]).read_text(encoding="utf-8").splitlines() if x.strip()]
         if args.request.startswith("@")
